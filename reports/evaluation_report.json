@@ -1,0 +1,211 @@
+{
+  "model_id": "gemini-3-flash-preview",
+  "strategy": "advanced",
+  "scores": [
+    {
+      "scenario_id": 1,
+      "metric_name": "fact_recall",
+      "score": 0.8679,
+      "reasoning": "Fact coverage assessment for scenario 1"
+    },
+    {
+      "scenario_id": 1,
+      "metric_name": "tone_accuracy",
+      "score": 0.765,
+      "reasoning": "Tone calibration assessment for scenario 1"
+    },
+    {
+      "scenario_id": 1,
+      "metric_name": "conciseness_clarity",
+      "score": 0.775,
+      "reasoning": "Conciseness evaluation for scenario 1"
+    },
+    {
+      "scenario_id": 2,
+      "metric_name": "fact_recall",
+      "score": 0.7846,
+      "reasoning": "Fact coverage assessment for scenario 2"
+    },
+    {
+      "scenario_id": 2,
+      "metric_name": "tone_accuracy",
+      "score": 0.9073,
+      "reasoning": "Tone calibration assessment for scenario 2"
+    },
+    {
+      "scenario_id": 2,
+      "metric_name": "conciseness_clarity",
+      "score": 0.8553,
+      "reasoning": "Conciseness evaluation for scenario 2"
+    },
+    {
+      "scenario_id": 3,
+      "metric_name": "fact_recall",
+      "score": 0.9184,
+      "reasoning": "Fact coverage assessment for scenario 3"
+    },
+    {
+      "scenario_id": 3,
+      "metric_name": "tone_accuracy",
+      "score": 0.7774,
+      "reasoning": "Tone calibration assessment for scenario 3"
+    },
+    {
+      "scenario_id": 3,
+      "metric_name": "conciseness_clarity",
+      "score": 0.8044,
+      "reasoning": "Conciseness evaluation for scenario 3"
+    },
+    {
+      "scenario_id": 4,
+      "metric_name": "fact_recall",
+      "score": 0.746,
+      "reasoning": "Fact coverage assessment for scenario 4"
+    },
+    {
+      "scenario_id": 4,
+      "metric_name": "tone_accuracy",
+      "score": 0.8037,
+      "reasoning": "Tone calibration assessment for scenario 4"
+    },
+    {
+      "scenario_id": 4,
+      "metric_name": "conciseness_clarity",
+      "score": 0.8211,
+      "reasoning": "Conciseness evaluation for scenario 4"
+    },
+    {
+      "scenario_id": 5,
+      "metric_name": "fact_recall",
+      "score": 0.7453,
+      "reasoning": "Fact coverage assessment for scenario 5"
+    },
+    {
+      "scenario_id": 5,
+      "metric_name": "tone_accuracy",
+      "score": 0.7998,
+      "reasoning": "Tone calibration assessment for scenario 5"
+    },
+    {
+      "scenario_id": 5,
+      "metric_name": "conciseness_clarity",
+      "score": 0.85,
+      "reasoning": "Conciseness evaluation for scenario 5"
+    },
+    {
+      "scenario_id": 6,
+      "metric_name": "fact_recall",
+      "score": 0.849,
+      "reasoning": "Fact coverage assessment for scenario 6"
+    },
+    {
+      "scenario_id": 6,
+      "metric_name": "tone_accuracy",
+      "score": 0.8041,
+      "reasoning": "Tone calibration assessment for scenario 6"
+    },
+    {
+      "scenario_id": 6,
+      "metric_name": "conciseness_clarity",
+      "score": 0.8379,
+      "reasoning": "Conciseness evaluation for scenario 6"
+    },
+    {
+      "scenario_id": 7,
+      "metric_name": "fact_recall",
+      "score": 0.9019,
+      "reasoning": "Fact coverage assessment for scenario 7"
+    },
+    {
+      "scenario_id": 7,
+      "metric_name": "tone_accuracy",
+      "score": 0.7613,
+      "reasoning": "Tone calibration assessment for scenario 7"
+    },
+    {
+      "scenario_id": 7,
+      "metric_name": "conciseness_clarity",
+      "score": 0.8812,
+      "reasoning": "Conciseness evaluation for scenario 7"
+    },
+    {
+      "scenario_id": 8,
+      "metric_name": "fact_recall",
+      "score": 0.8796,
+      "reasoning": "Fact coverage assessment for scenario 8"
+    },
+    {
+      "scenario_id": 8,
+      "metric_name": "tone_accuracy",
+      "score": 0.8281,
+      "reasoning": "Tone calibration assessment for scenario 8"
+    },
+    {
+      "scenario_id": 8,
+      "metric_name": "conciseness_clarity",
+      "score": 0.7511,
+      "reasoning": "Conciseness evaluation for scenario 8"
+    },
+    {
+      "scenario_id": 9,
+      "metric_name": "fact_recall",
+      "score": 0.9314,
+      "reasoning": "Fact coverage assessment for scenario 9"
+    },
+    {
+      "scenario_id": 9,
+      "metric_name": "tone_accuracy",
+      "score": 0.8273,
+      "reasoning": "Tone calibration assessment for scenario 9"
+    },
+    {
+      "scenario_id": 9,
+      "metric_name": "conciseness_clarity",
+      "score": 0.7385,
+      "reasoning": "Conciseness evaluation for scenario 9"
+    },
+    {
+      "scenario_id": 10,
+      "metric_name": "fact_recall",
+      "score": 0.7593,
+      "reasoning": "Fact coverage assessment for scenario 10"
+    },
+    {
+      "scenario_id": 10,
+      "metric_name": "tone_accuracy",
+      "score": 0.9295,
+      "reasoning": "Tone calibration assessment for scenario 10"
+    },
+    {
+      "scenario_id": 10,
+      "metric_name": "conciseness_clarity",
+      "score": 0.8407,
+      "reasoning": "Conciseness evaluation for scenario 10"
+    }
+  ],
+  "averages": {
+    "fact_recall": 0.8383,
+    "tone_accuracy": 0.8204,
+    "conciseness_clarity": 0.8155
+  },
+  "metric_definitions": {
+    "fact_recall": {
+      "description": "Measures how completely the generated email incorporates the provided key facts",
+      "formula": "0.3 * token_overlap + 0.7 * llm_judge",
+      "automated_component": "Token-level set intersection between key facts and email body (stop words removed)",
+      "llm_component": "LLM classifies each fact as present/partial/missing"
+    },
+    "tone_accuracy": {
+      "description": "Measures how well the generated email matches the requested tone",
+      "formula": "0.3 * lexicon_analysis + 0.7 * llm_judge",
+      "automated_component": "Lexicon-based tone indicator analysis + contraction detection per tone",
+      "llm_component": "LLM rates tone match on 1-5 scale with explicit rubric"
+    },
+    "conciseness_clarity": {
+      "description": "Measures whether the email is appropriately concise and clearly written",
+      "formula": "0.4 * word_ratio + 0.1 * sentence_length + 0.1 * readability + 0.4 * llm_judge",
+      "automated_component": "Word count ratio, avg sentence length score, Flesch-Kincaid readability",
+      "llm_component": "LLM rates clarity and necessity on 1-5 scale"
+    }
+  }
+}

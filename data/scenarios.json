@@ -1,0 +1,157 @@
+[
+  {
+    "id": 1,
+    "intent": "Follow up after a client meeting to summarize action items",
+    "key_facts": [
+      "Meeting was held on Monday, April 7th",
+      "Three action items were agreed upon: finalize contract terms, share updated timeline, schedule follow-up call",
+      "Follow-up call is proposed for April 14th at 2 PM EST",
+      "Client contact is Sarah Mitchell"
+    ],
+    "tone": "formal",
+    "reference_email": {
+      "subject": "Follow-Up: Meeting Action Items — April 7th",
+      "body": "Dear Sarah,\n\nThank you for taking the time to meet with us on Monday, April 7th. It was a productive discussion, and I wanted to summarize the action items we agreed upon to ensure alignment.\n\nThe following items require attention:\n1. Finalize contract terms — our legal team will circulate the updated draft by end of week.\n2. Share the updated project timeline — I will send this to you by Wednesday.\n3. Schedule a follow-up call — I would like to propose April 14th at 2:00 PM EST for our next discussion.\n\nPlease confirm whether the proposed date and time work for your schedule. Should any questions arise in the interim, do not hesitate to reach out.\n\nBest regards"
+    }
+  },
+  {
+    "id": 2,
+    "intent": "Request for proposal details from a vendor",
+    "key_facts": [
+      "Company is evaluating three vendors for cloud migration services",
+      "Need pricing for 500-user enterprise plan",
+      "Deadline for proposal submission is April 25th",
+      "Must include SLA guarantees and data residency options"
+    ],
+    "tone": "formal",
+    "reference_email": {
+      "subject": "Request for Proposal: Cloud Migration Services",
+      "body": "Dear Vendor Team,\n\nOur organization is currently evaluating vendors for cloud migration services, and we would like to invite you to submit a proposal for our consideration.\n\nWe kindly request that your proposal include the following:\n- Pricing for a 500-user enterprise plan\n- Service Level Agreement (SLA) guarantees\n- Data residency options and compliance certifications\n\nPlease note that we are evaluating three vendors in total, and the deadline for proposal submission is April 25th. Proposals received after this date may not be considered.\n\nWe look forward to reviewing your offering. Please do not hesitate to contact us should you require any additional information.\n\nSincerely"
+    }
+  },
+  {
+    "id": 3,
+    "intent": "Thank a team member for going above and beyond on a project",
+    "key_facts": [
+      "The team member, Alex, worked late three nights to fix a production bug",
+      "The fix prevented an estimated $50,000 in revenue loss",
+      "The CEO personally noticed and appreciated the effort",
+      "A spot bonus is being processed"
+    ],
+    "tone": "casual",
+    "reference_email": {
+      "subject": "Seriously, thank you!",
+      "body": "Hey Alex,\n\nI just wanted to take a minute to say how much I appreciate what you did last week. Working late three nights to squash that production bug was above and beyond, and it didn't go unnoticed.\n\nYour fix saved us an estimated $50K in revenue — that's huge. And get this — the CEO personally flagged your effort and wanted me to pass along their appreciation.\n\nAlso, heads up — we're processing a spot bonus for you. You've earned it.\n\nSeriously, thanks for being such a rockstar. The team's lucky to have you.\n\nCheers"
+    }
+  },
+  {
+    "id": 4,
+    "intent": "Notify the team about an urgent server outage affecting customer transactions",
+    "key_facts": [
+      "Primary database server went down at 3:15 PM PST",
+      "All customer transactions are currently failing",
+      "DevOps team is performing emergency failover to backup servers",
+      "Estimated recovery time is 45 minutes",
+      "Customer support should hold all escalations until further notice"
+    ],
+    "tone": "urgent",
+    "reference_email": {
+      "subject": "CRITICAL: Database Server Outage — All Transactions Failing",
+      "body": "Team,\n\nOur primary database server went down at 3:15 PM PST. All customer transactions are currently failing.\n\nThe DevOps team is performing an emergency failover to backup servers. Estimated recovery time: 45 minutes.\n\nImmediate actions required:\n- Customer support: Hold all escalations until further notice\n- Engineering: Stand by for rollback if failover encounters issues\n- Sales: Pause any live demos involving transaction processing\n\nI will send updates every 15 minutes. Reply to this thread if you encounter any additional downstream failures.\n\nRegards"
+    }
+  },
+  {
+    "id": 5,
+    "intent": "Inform an employee about a denied promotion and provide constructive feedback",
+    "key_facts": [
+      "The employee applied for Senior Engineer position",
+      "The decision was competitive with five strong candidates",
+      "Key area for improvement is cross-team collaboration and leadership visibility",
+      "A development plan will be created together",
+      "The next review cycle is in September"
+    ],
+    "tone": "empathetic",
+    "reference_email": {
+      "subject": "Regarding Your Senior Engineer Application",
+      "body": "Hi,\n\nI want to start by saying how much I value your contributions to the team and the courage it takes to put yourself forward for the Senior Engineer position. This was not an easy decision.\n\nThis cycle was particularly competitive, with five strong candidates. After careful consideration, we were unable to move forward with your application at this time.\n\nI want to be transparent about what would strengthen your candidacy: the primary area for growth is in cross-team collaboration and increasing your leadership visibility across the organization. These are very achievable goals.\n\nI'd like to work with you to create a tailored development plan so that you're in the strongest possible position for the next review cycle in September. Let's schedule some time this week to map that out together.\n\nYour growth matters to me and to this team. I'm here to support you every step of the way.\n\nWarmly"
+    }
+  },
+  {
+    "id": 6,
+    "intent": "Invite the team to a casual Friday team-building event",
+    "key_facts": [
+      "Event is an escape room challenge at Puzzle Palace downtown",
+      "Date is Friday, April 18th from 3 PM to 6 PM",
+      "Company is covering all costs including snacks and drinks after",
+      "RSVP needed by Wednesday to book the right number of rooms"
+    ],
+    "tone": "casual",
+    "reference_email": {
+      "subject": "Escape Room Friday! Who's in?",
+      "body": "Hey team!\n\nWe're doing something fun this Friday — an escape room challenge at Puzzle Palace downtown! It's happening April 18th from 3 to 6 PM.\n\nThe company's picking up the tab for everything, including snacks and drinks after. So no excuses!\n\nI need a headcount to book the right number of rooms, so please RSVP by Wednesday. Just reply to this email or drop a message in the team channel.\n\nIt's going to be a blast — hope to see everyone there!\n\nCheers"
+    }
+  },
+  {
+    "id": 7,
+    "intent": "Request an urgent deadline extension from a client",
+    "key_facts": [
+      "Original deadline is April 16th for the analytics dashboard delivery",
+      "Requesting extension to April 23rd",
+      "Unexpected API deprecation by a third-party provider required redesign of data pipeline",
+      "80% of the dashboard is complete and functional",
+      "Will provide daily progress updates"
+    ],
+    "tone": "formal",
+    "reference_email": {
+      "subject": "Request for Deadline Extension — Analytics Dashboard",
+      "body": "Dear Client,\n\nI am writing to respectfully request a one-week extension for the delivery of the analytics dashboard, from April 16th to April 23rd.\n\nDuring development, we encountered an unexpected deprecation of a critical API by our third-party data provider. This required a redesign of our data ingestion pipeline to maintain the integrity and reliability of the dashboard.\n\nI want to assure you that approximately 80% of the dashboard is complete and fully functional. The remaining work is focused on the data pipeline integration, which is our top priority.\n\nTo maintain transparency, we will provide daily progress updates until delivery. We remain committed to delivering a high-quality product and appreciate your understanding.\n\nPlease let us know if the revised timeline is acceptable. We are happy to arrange a brief call to discuss any concerns.\n\nSincerely"
+    }
+  },
+  {
+    "id": 8,
+    "intent": "Apologize to a customer for a billing error and explain the resolution",
+    "key_facts": [
+      "Customer was overcharged $247.50 on their March invoice",
+      "Error was caused by a system migration glitch",
+      "Full refund has been processed and will appear in 3-5 business days",
+      "A 15% discount is being applied to the next invoice as goodwill"
+    ],
+    "tone": "empathetic",
+    "reference_email": {
+      "subject": "Our Apologies — Billing Correction and Refund Processed",
+      "body": "Dear Valued Customer,\n\nI sincerely apologize for the billing error on your March invoice. I understand how frustrating it must be to see an unexpected charge, and I want you to know we take this very seriously.\n\nThe overcharge of $247.50 was caused by a glitch during our recent system migration. This was entirely our error, and I'm sorry for the inconvenience it has caused.\n\nHere is what we have done to make this right:\n- A full refund of $247.50 has been processed. You should see this reflected in your account within 3 to 5 business days.\n- As a gesture of goodwill, we are applying a 15% discount to your next invoice.\n\nYour trust means a great deal to us, and we are committed to ensuring this does not happen again. If you have any questions or concerns, please do not hesitate to reach out directly.\n\nWith sincere apologies"
+    }
+  },
+  {
+    "id": 9,
+    "intent": "Announce a new company-wide remote work policy",
+    "key_facts": [
+      "Starting May 1st, employees can work remotely up to 3 days per week",
+      "Core in-office days are Tuesday and Thursday",
+      "Employees must submit their preferred remote schedule to HR by April 22nd",
+      "Home office stipend of $500 is available for eligible employees",
+      "Full policy document is attached"
+    ],
+    "tone": "formal",
+    "reference_email": {
+      "subject": "New Remote Work Policy — Effective May 1st",
+      "body": "Dear All,\n\nI am pleased to announce our updated remote work policy, effective May 1st. This policy reflects our commitment to flexibility while maintaining the collaboration that drives our success.\n\nKey highlights of the new policy:\n- Employees may work remotely up to three days per week.\n- Core in-office days are Tuesday and Thursday. Presence on these days is expected for all team members.\n- A home office stipend of $500 is available for eligible employees to ensure a productive remote work environment.\n\nTo help us plan effectively, please submit your preferred remote work schedule to HR by April 22nd.\n\nThe full policy document is attached to this email for your review. I encourage everyone to read through the details and reach out to HR with any questions.\n\nWe believe this policy strikes the right balance between flexibility and collaboration. Thank you for your continued dedication.\n\nBest regards"
+    }
+  },
+  {
+    "id": 10,
+    "intent": "Escalate a delayed project to senior leadership requesting additional resources",
+    "key_facts": [
+      "Project Titan is 3 weeks behind schedule",
+      "Root cause is loss of two senior developers who resigned last month",
+      "Current team is at 60% capacity",
+      "Requesting 3 additional contract developers for 8 weeks",
+      "Without intervention, launch will slip from June 1st to July 15th"
+    ],
+    "tone": "urgent",
+    "reference_email": {
+      "subject": "ESCALATION: Project Titan — Resource Request to Prevent Launch Delay",
+      "body": "Leadership Team,\n\nProject Titan is currently 3 weeks behind schedule and requires immediate attention.\n\nRoot cause: We lost two senior developers last month due to resignations. The current team is operating at approximately 60% capacity, which is unsustainable for the project's scope.\n\nWithout intervention, the launch will slip from June 1st to July 15th — a 6-week delay.\n\nRequested action: Approve the engagement of 3 additional contract developers for an 8-week period. This would restore our delivery capacity and keep the June 1st launch date achievable.\n\nI have vetted candidates from our preferred staffing agencies and can begin onboarding within 48 hours of approval.\n\nPlease advise on next steps at your earliest convenience. I am available to discuss this in detail at any time today.\n\nRegards"
+    }
+  }
+]

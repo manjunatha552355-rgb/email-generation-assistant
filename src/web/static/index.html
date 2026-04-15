@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MailCraft AI — Professional Email Generator</title>
+    <style>
+        /* =============================================
+           DESIGN SYSTEM — MailCraft AI
+           ============================================= */
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --primary-light: rgba(99,102,241,0.12);
+            --primary-glow: rgba(99,102,241,0.25);
+            --accent: #8b5cf6;
+            --accent-light: rgba(139,92,246,0.12);
+            --success: #10b981;
+            --success-light: rgba(16,185,129,0.12);
+            --warning: #f59e0b;
+            --warning-light: rgba(245,158,11,0.12);
+            --danger: #ef4444;
+            --danger-light: rgba(239,68,68,0.12);
+            --info: #3b82f6;
+            --info-light: rgba(59,130,246,0.12);
+
+            --bg: #f8fafc;
+            --bg-alt: #f1f5f9;
+            --surface: #ffffff;
+            --surface-hover: #f8fafc;
+            --border: #e2e8f0;
+            --border-light: #f1f5f9;
+            --text: #0f172a;
+            --text-secondary: #475569;
+            --text-tertiary: #94a3b8;
+            --text-inverse: #ffffff;
+
+            --shadow-xs: 0 1px 2px rgba(0,0,0,0.04);
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.06), 0 2px 4px -2px rgba(0,0,0,0.04);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.07), 0 4px 6px -4px rgba(0,0,0,0.04);
+            --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.08), 0 8px 10px -6px rgba(0,0,0,0.03);
+            --shadow-glow: 0 0 20px var(--primary-glow);
+
+            --radius: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --radius-xs: 6px;
+            --radius-full: 9999px;
+            --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-spring: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+        }
+
+        [data-theme="dark"] {
+            --bg: #0f172a;
+            --bg-alt: #1e293b;
+            --surface: #1e293b;
+            --surface-hover: #334155;
+            --border: #334155;
+            --border-light: #1e293b;
+            --text: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-tertiary: #64748b;
+            --shadow-xs: 0 1px 2px rgba(0,0,0,0.2);
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.3);
+            --shadow-lg: 0 10px 15px rgba(0,0,0,0.3);
+            --shadow-xl: 0 20px 25px rgba(0,0,0,0.4);
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+            transition: background var(--transition-slow), color var(--transition-slow);
+            overflow-x: hidden;
+        }
+
+        /* ---- ANIMATED BACKGROUND ---- */
+        .bg-grid {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background-image:
+                radial-gradient(circle at 20% 50%, var(--primary-light) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, var(--accent-light) 0%, transparent 50%),
+                radial-gradient(circle at 50% 80%, var(--info-light) 0%, transparent 50%);
+            z-index: 0;
+            pointer-events: none;
+            animation: bgShift 20s ease-in-out infinite alternate;
+        }
+        @keyframes bgShift {
+            0% { opacity: 0.6; }
+            50% { opacity: 0.8; }
+            100% { opacity: 0.6; }
+        }
+
+        /* ---- HEADER ---- */
+        .header {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid var(--border);
+            transition: background var(--transition-slow);
+        }
+        [data-theme="dark"] .header {
+            background: rgba(15,23,42,0.85);
+        }
+        .header-inner {
+            max-width: 1320px; margin: 0 auto;
+            padding: 0 32px; height: 64px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .logo {
+            display: flex; align-items: center; gap: 12px;
+            font-size: 20px; font-weight: 800;
+            color: var(--text); text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+        .logo-icon {
+            width: 38px; height: 38px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: var(--radius-sm);
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 18px;
+            box-shadow: var(--shadow-glow);
+            transition: transform var(--transition-spring);
+        }
+        .logo:hover .logo-icon { transform: rotate(-8deg) scale(1.05); }
+        .logo-text span { color: var(--primary); }
+
+        /* Nav */
+        .nav { display: flex; gap: 4px; }
+        .nav-btn {
+            padding: 8px 18px; border: none;
+            background: transparent; border-radius: var(--radius-full);
+            font-size: 13.5px; font-weight: 500; font-family: var(--font);
+            color: var(--text-secondary); cursor: pointer;
+            transition: all var(--transition); position: relative;
+        }
+        .nav-btn:hover { color: var(--text); background: var(--primary-light); }
+        .nav-btn.active {
+            color: var(--primary); background: var(--primary-light);
+            font-weight: 600;
+        }
+        .nav-btn.active::after {
+            content: ''; position: absolute;
+            bottom: -1px; left: 50%; transform: translateX(-50%);
+            width: 20px; height: 2px;
+            background: var(--primary); border-radius: 2px;
+        }
+
+        /* Header right */
+        .header-right { display: flex; align-items: center; gap: 16px; }
+        .status-pill {
+            display: flex; align-items: center; gap: 8px;
+            padding: 5px 14px; border-radius: var(--radius-full);
+            background: var(--success-light); font-size: 12px;
+            font-weight: 600; color: var(--success);
+        }
+        .status-pill .dot {
+            width: 7px; height: 7px;
+            background: var(--success); border-radius: 50%;
+            animation: pulse 2s ease infinite;
+        }
+        @keyframes pulse {
+            0%,100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
+        }
+        .theme-toggle {
+            width: 40px; height: 40px; border: 1.5px solid var(--border);
+            border-radius: var(--radius-sm); background: var(--surface);
+            cursor: pointer; display: flex; align-items: center;
+            justify-content: center; font-size: 18px;
+            transition: all var(--transition);
+        }
+        .theme-toggle:hover {
+            border-color: var(--primary); transform: rotate(15deg);
+            box-shadow: var(--shadow-glow);
+        }
+        .kbd-hint {
+            font-size: 11px; padding: 2px 7px;
+            border: 1px solid var(--border); border-radius: 4px;
+            color: var(--text-tertiary); font-family: var(--font-mono);
+            background: var(--bg); cursor: pointer;
+        }
+        .kbd-hint:hover { border-color: var(--primary); color: var(--primary); }
+
+        /* ---- PAGE SECTIONS ---- */
+        .page { display: none; position: relative; z-index: 1; }
+        .page.active {
+            display: block;
+            animation: fadeSlideIn 0.4s ease;
+        }
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .page-inner {
+            max-width: 1320px; margin: 0 auto;
+            padding: 32px;
+        }
+
+        /* ---- CARDS ---- */
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition);
+            overflow: hidden;
+        }
+        .card:hover { box-shadow: var(--shadow-md); }
+        .card-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex; align-items: center;
+            justify-content: space-between;
+        }
+        .card-title {
+            font-size: 15px; font-weight: 700;
+            display: flex; align-items: center; gap: 10px;
+            color: var(--text);
+        }
+        .card-title .icon {
+            width: 32px; height: 32px;
+            border-radius: var(--radius-xs);
+            display: flex; align-items: center;
+            justify-content: center; font-size: 16px;
+        }
+        .card-title .icon.purple { background: var(--primary-light); }
+        .card-title .icon.green { background: var(--success-light); }
+        .card-title .icon.orange { background: var(--warning-light); }
+        .card-title .icon.blue { background: var(--info-light); }
+        .card-body { padding: 24px; }
+
+        /* ---- COMPOSE PAGE ---- */
+        .compose-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px; align-items: start;
+        }
+
+        /* Form elements */
+        .form-group { margin-bottom: 22px; }
+        .form-label {
+            display: flex; align-items: center; gap: 6px;
+            font-size: 12.5px; font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: 7px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+        .form-label .char-count {
+            margin-left: auto; font-weight: 500;
+            text-transform: none; letter-spacing: 0;
+            font-size: 11px;
+        }
+        .char-count.warn { color: var(--warning); }
+        .char-count.danger { color: var(--danger); }
+
+        .form-input, .form-textarea, .form-select {
+            width: 100%; padding: 11px 16px;
+            font-size: 14px; font-family: var(--font);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--surface); color: var(--text);
+            transition: all var(--transition);
+        }
+        .form-input:focus, .form-textarea:focus, .form-select:focus {
+            outline: none; border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+        .form-textarea { resize: vertical; min-height: 80px; line-height: 1.6; }
+
+        .form-input::placeholder, .form-textarea::placeholder {
+            color: var(--text-tertiary);
+        }
+
+        /* Tone selector */
+        .tone-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }
+        .tone-card {
+            padding: 14px 10px; text-align: center;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-sm);
+            cursor: pointer; transition: all var(--transition-spring);
+            background: var(--surface); user-select: none;
+            position: relative; overflow: hidden;
+        }
+        .tone-card::before {
+            content: ''; position: absolute;
+            top: 0; left: 0; right: 0; height: 3px;
+            background: var(--tone-color, var(--primary));
+            transform: scaleX(0); transition: transform var(--transition);
+            transform-origin: center;
+        }
+        .tone-card:hover {
+            border-color: var(--tone-color, var(--primary));
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        .tone-card:hover::before { transform: scaleX(1); }
+        .tone-card.active {
+            border-color: var(--tone-color, var(--primary));
+            background: var(--tone-bg, var(--primary-light));
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        .tone-card.active::before { transform: scaleX(1); }
+        .tone-emoji { font-size: 24px; display: block; margin-bottom: 6px; }
+        .tone-name { font-size: 13px; font-weight: 600; color: var(--text); }
+        .tone-desc {
+            font-size: 11px; color: var(--text-tertiary);
+            margin-top: 2px;
+        }
+
+        [data-tone="formal"] { --tone-color: #6366f1; --tone-bg: rgba(99,102,241,0.08); }
+        [data-tone="casual"] { --tone-color: #10b981; --tone-bg: rgba(16,185,129,0.08); }
+        [data-tone="urgent"] { --tone-color: #ef4444; --tone-bg: rgba(239,68,68,0.08); }
+        [data-tone="empathetic"] { --tone-color: #8b5cf6; --tone-bg: rgba(139,92,246,0.08); }
+
+        /* Facts */
+        .facts-list { display: flex; flex-direction: column; gap: 8px; }
+        .fact-row { display: flex; gap: 8px; align-items: center; animation: fadeSlideIn 0.3s ease; }
+        .fact-row .form-input { flex: 1; }
+        .fact-remove {
+            width: 34px; height: 34px; border: none; flex-shrink: 0;
+            background: var(--danger-light); color: var(--danger);
+            border-radius: var(--radius-xs); cursor: pointer;
+            font-size: 16px; display: flex; align-items: center;
+            justify-content: center; transition: all var(--transition);
+        }
+        .fact-remove:hover { background: var(--danger); color: white; transform: scale(1.05); }
+        .add-fact-btn {
+            padding: 10px; width: 100%; margin-top: 6px;
+            border: 1.5px dashed var(--border);
+            background: transparent; border-radius: var(--radius-sm);
+            cursor: pointer; font-size: 13px; font-family: var(--font);
+            color: var(--text-tertiary); transition: all var(--transition);
+        }
+        .add-fact-btn:hover {
+            border-color: var(--primary); color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        /* Strategy toggle */
+        .strategy-toggle {
+            display: flex; padding: 3px;
+            background: var(--bg-alt); border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+        }
+        .strategy-btn {
+            flex: 1; padding: 9px 16px; border: none;
+            background: transparent; border-radius: var(--radius-xs);
+            cursor: pointer; font-size: 13px; font-weight: 500;
+            font-family: var(--font);
+            color: var(--text-secondary); transition: all var(--transition);
+        }
+        .strategy-btn.active {
+            background: var(--surface); color: var(--primary);
+            box-shadow: var(--shadow-sm); font-weight: 600;
+        }
+
+        /* Scenario loader */
+        .scenario-dropdown { position: relative; }
+        .scenario-list {
+            position: absolute; top: 100%; right: 0;
+            width: 380px; max-height: 340px; overflow-y: auto;
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-xl); z-index: 50;
+            display: none; animation: dropIn 0.2s ease;
+        }
+        .scenario-list.open { display: block; }
+        @keyframes dropIn {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .scenario-item {
+            padding: 12px 16px; border-bottom: 1px solid var(--border-light);
+            cursor: pointer; transition: background var(--transition);
+            font-size: 13px;
+        }
+        .scenario-item:hover { background: var(--surface-hover); }
+        .scenario-item:last-child { border-bottom: none; }
+        .scenario-id {
+            font-weight: 700; color: var(--primary);
+            margin-right: 8px; font-family: var(--font-mono);
+        }
+        .scenario-tone {
+            float: right; font-size: 11px; padding: 2px 8px;
+            border-radius: var(--radius-full);
+            background: var(--primary-light); color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Generate button */
+        .btn-generate {
+            width: 100%; padding: 15px 24px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white; border: none;
+            border-radius: var(--radius-sm);
+            font-size: 15px; font-weight: 700;
+            font-family: var(--font);
+            cursor: pointer; transition: all var(--transition);
+            display: flex; align-items: center;
+            justify-content: center; gap: 10px;
+            position: relative; overflow: hidden;
+        }
+        .btn-generate::before {
+            content: ''; position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+            transition: left 0.5s ease;
+        }
+        .btn-generate:hover:not(:disabled)::before { left: 100%; }
+        .btn-generate:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(99,102,241,0.4);
+        }
+        .btn-generate:active:not(:disabled) { transform: translateY(0); }
+        .btn-generate:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        .btn-sm {
+            padding: 8px 16px; border: 1.5px solid var(--border);
+            background: var(--surface); border-radius: var(--radius-xs);
+            font-size: 13px; font-weight: 500; font-family: var(--font);
+            color: var(--text-secondary); cursor: pointer;
+            transition: all var(--transition);
+            display: inline-flex; align-items: center; gap: 6px;
+        }
+        .btn-sm:hover {
+            border-color: var(--primary); color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        /* Loading spinner */
+        .spinner {
+            width: 18px; height: 18px;
+            border: 2.5px solid rgba(255,255,255,0.3);
+            border-top-color: white; border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Skeleton loader */
+        .skeleton {
+            background: linear-gradient(90deg, var(--bg-alt) 25%, var(--border) 50%, var(--bg-alt) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s ease-in-out infinite;
+            border-radius: var(--radius-xs);
+        }
+        @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+        /* ---- EMAIL OUTPUT ---- */
+        .output-empty {
+            text-align: center; padding: 60px 24px;
+            color: var(--text-tertiary);
+        }
+        .output-empty .big-icon {
+            font-size: 56px; display: block;
+            margin-bottom: 16px; opacity: 0.6;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .output-empty h3 {
+            font-size: 16px; font-weight: 600;
+            color: var(--text-secondary); margin-bottom: 6px;
+        }
+        .output-empty p { font-size: 13.5px; max-width: 300px; margin: 0 auto; }
+
+        .email-result { display: none; }
+        .email-result.visible { display: block; animation: fadeSlideIn 0.5s ease; }
+
+        .email-envelope {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md); overflow: hidden;
+            background: var(--surface);
+        }
+        .email-subject-bar {
+            padding: 16px 20px;
+            background: linear-gradient(135deg, var(--primary-light), var(--accent-light));
+            border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .email-subject-text {
+            font-weight: 700; font-size: 15px; color: var(--text);
+        }
+        .email-body-content {
+            padding: 24px; font-size: 14px;
+            line-height: 1.8; color: var(--text);
+            white-space: pre-wrap;
+            min-height: 150px;
+        }
+        .email-footer {
+            padding: 14px 20px;
+            border-top: 1px solid var(--border);
+            display: flex; gap: 10px; flex-wrap: wrap;
+            align-items: center;
+        }
+        .meta-chip {
+            font-size: 11.5px; padding: 4px 12px;
+            border-radius: var(--radius-full);
+            font-weight: 600; display: inline-flex;
+            align-items: center; gap: 4px;
+        }
+        .chip-tone { background: var(--primary-light); color: var(--primary); }
+        .chip-strategy { background: var(--success-light); color: var(--success); }
+        .chip-latency { background: var(--warning-light); color: #b45309; }
+        .chip-tokens { background: var(--info-light); color: var(--info); }
+        .chip-words { background: var(--accent-light); color: var(--accent); }
+
+        .output-actions {
+            display: flex; gap: 8px; margin-top: 16px; justify-content: flex-end;
+        }
+
+        /* ---- COMPARE PAGE ---- */
+        .compare-form { margin-bottom: 28px; }
+        .compare-row {
+            display: flex; gap: 16px; align-items: end;
+            flex-wrap: wrap;
+        }
+        .compare-row .form-group { flex: 1; min-width: 200px; margin-bottom: 0; }
+        .compare-vs {
+            width: 44px; height: 44px; flex-shrink: 0;
+            border-radius: 50%; background: var(--primary-light);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 13px; color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        .compare-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        .compare-card-label {
+            display: inline-block; padding: 4px 14px;
+            border-radius: var(--radius-full);
+            font-size: 12px; font-weight: 700;
+            margin-bottom: 12px; text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .label-a { background: var(--primary-light); color: var(--primary); }
+        .label-b { background: var(--accent-light); color: var(--accent); }
+
+        /* ---- LIBRARY PAGE ---- */
+        .library-header {
+            display: flex; align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px; flex-wrap: wrap; gap: 12px;
+        }
+        .library-header h2 {
+            font-size: 22px; font-weight: 800;
+        }
+        .filter-pills {
+            display: flex; gap: 6px; flex-wrap: wrap;
+        }
+        .filter-pill {
+            padding: 7px 18px; border: 1.5px solid var(--border);
+            border-radius: var(--radius-full);
+            background: var(--surface); font-size: 13px;
+            font-weight: 500; font-family: var(--font);
+            color: var(--text-secondary); cursor: pointer;
+            transition: all var(--transition);
+        }
+        .filter-pill:hover { border-color: var(--primary); color: var(--primary); }
+        .filter-pill.active {
+            background: var(--primary); border-color: var(--primary);
+            color: white;
+        }
+        .filter-pill .count {
+            font-size: 11px; opacity: 0.7; margin-left: 4px;
+        }
+        .library-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 16px;
+        }
+        .library-card {
+            padding: 20px; border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: var(--surface); cursor: pointer;
+            transition: all var(--transition-spring);
+            position: relative;
+        }
+        .library-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+        .library-card-date {
+            font-size: 11px; color: var(--text-tertiary);
+            margin-bottom: 6px; font-family: var(--font-mono);
+        }
+        .library-card-subject {
+            font-weight: 700; font-size: 15px;
+            margin-bottom: 8px; color: var(--text);
+            white-space: nowrap; overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .library-card-preview {
+            font-size: 13px; color: var(--text-secondary);
+            line-height: 1.5; display: -webkit-box;
+            -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .library-card-tags {
+            margin-top: 14px; display: flex;
+            gap: 6px; flex-wrap: wrap;
+        }
+        .library-empty {
+            text-align: center; padding: 60px;
+            color: var(--text-tertiary);
+        }
+
+        /* ---- ANALYTICS PAGE ---- */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px; margin-bottom: 28px;
+        }
+        .stat-card {
+            padding: 24px; border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            background: var(--surface);
+            transition: all var(--transition);
+        }
+        .stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .stat-label {
+            font-size: 12px; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 0.5px;
+            color: var(--text-tertiary); margin-bottom: 8px;
+        }
+        .stat-value {
+            font-size: 32px; font-weight: 800;
+            color: var(--text); line-height: 1;
+        }
+        .stat-sub {
+            font-size: 12px; color: var(--text-tertiary);
+            margin-top: 6px;
+        }
+        .chart-section {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        .bar-chart { display: flex; flex-direction: column; gap: 14px; }
+        .bar-row {
+            display: flex; align-items: center; gap: 12px;
+        }
+        .bar-label {
+            width: 90px; font-size: 13px;
+            font-weight: 600; color: var(--text-secondary);
+            text-transform: capitalize;
+        }
+        .bar-track {
+            flex: 1; height: 28px;
+            background: var(--bg-alt); border-radius: var(--radius-xs);
+            overflow: hidden; position: relative;
+        }
+        .bar-fill {
+            height: 100%; border-radius: var(--radius-xs);
+            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex; align-items: center;
+            padding-left: 10px; font-size: 12px;
+            font-weight: 700; color: white; min-width: 36px;
+        }
+        .bar-fill.formal { background: linear-gradient(90deg, #6366f1, #818cf8); }
+        .bar-fill.casual { background: linear-gradient(90deg, #10b981, #34d399); }
+        .bar-fill.urgent { background: linear-gradient(90deg, #ef4444, #f87171); }
+        .bar-fill.empathetic { background: linear-gradient(90deg, #8b5cf6, #a78bfa); }
+
+        .activity-list { display: flex; flex-direction: column; gap: 0; }
+        .activity-item {
+            padding: 12px 0; border-bottom: 1px solid var(--border-light);
+            display: flex; align-items: center; gap: 12px;
+            font-size: 13.5px;
+            animation: fadeSlideIn 0.3s ease;
+        }
+        .activity-dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .activity-subject {
+            flex: 1; font-weight: 500;
+            white-space: nowrap; overflow: hidden;
+            text-overflow: ellipsis; color: var(--text);
+        }
+        .activity-time {
+            font-size: 11px; color: var(--text-tertiary);
+            font-family: var(--font-mono); white-space: nowrap;
+        }
+
+        /* ---- MODAL ---- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(15,23,42,0.6);
+            backdrop-filter: blur(6px);
+            z-index: 300; display: none;
+            align-items: center; justify-content: center;
+            padding: 24px;
+        }
+        .modal-overlay.visible { display: flex; }
+        .modal-box {
+            background: var(--surface);
+            border-radius: var(--radius); border: 1px solid var(--border);
+            box-shadow: var(--shadow-xl);
+            max-width: 720px; width: 100%;
+            max-height: 88vh; overflow-y: auto;
+            animation: modalPop 0.3s cubic-bezier(0.34,1.56,0.64,1);
+        }
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.92) translateY(16px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-head {
+            padding: 20px 24px; border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .modal-head h3 { font-size: 17px; font-weight: 700; }
+        .modal-close {
+            width: 34px; height: 34px; border: none;
+            background: var(--bg-alt); border-radius: var(--radius-xs);
+            cursor: pointer; font-size: 18px; color: var(--text-secondary);
+            display: flex; align-items: center; justify-content: center;
+            transition: all var(--transition);
+        }
+        .modal-close:hover { background: var(--danger-light); color: var(--danger); }
+        .modal-content { padding: 24px; }
+        .modal-meta {
+            display: grid; grid-template-columns: repeat(3,1fr);
+            gap: 10px; margin-bottom: 20px;
+        }
+        .modal-meta-item {
+            padding: 10px 14px; background: var(--bg-alt);
+            border-radius: var(--radius-xs); border: 1px solid var(--border);
+        }
+        .modal-meta-label {
+            font-size: 10.5px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.5px;
+            color: var(--text-tertiary); margin-bottom: 2px;
+        }
+        .modal-meta-value { font-size: 14px; font-weight: 600; color: var(--text); }
+        .modal-subject {
+            font-size: 18px; font-weight: 800; padding-bottom: 14px;
+            border-bottom: 1px solid var(--border); margin-bottom: 16px;
+        }
+        .modal-body {
+            font-size: 14px; line-height: 1.8;
+            white-space: pre-wrap; color: var(--text);
+        }
+        .modal-actions {
+            padding: 16px 24px; border-top: 1px solid var(--border);
+            display: flex; gap: 8px; justify-content: flex-end;
+        }
+
+        /* ---- TOAST ---- */
+        .toast-container {
+            position: fixed; bottom: 24px; right: 24px;
+            z-index: 400; display: flex;
+            flex-direction: column; gap: 8px;
+        }
+        .toast {
+            padding: 14px 20px; background: var(--text);
+            color: var(--text-inverse); border-radius: var(--radius-sm);
+            font-size: 14px; font-weight: 500;
+            box-shadow: var(--shadow-xl);
+            display: flex; align-items: center; gap: 10px;
+            animation: toastIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+            max-width: 380px;
+        }
+        .toast.out { animation: toastOut 0.3s ease forwards; }
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateX(100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes toastOut {
+            from { opacity: 1; transform: translateX(0); }
+            to { opacity: 0; transform: translateX(100px); }
+        }
+        .toast-icon { font-size: 18px; }
+
+        /* ---- KEYBOARD SHORTCUTS MODAL ---- */
+        .shortcuts-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .shortcut-item {
+            display: flex; align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px; border-radius: var(--radius-xs);
+            background: var(--bg-alt);
+        }
+        .shortcut-desc { font-size: 13px; color: var(--text-secondary); }
+        .shortcut-keys { display: flex; gap: 4px; }
+        .key-tag {
+            padding: 3px 8px; font-size: 12px;
+            font-family: var(--font-mono); font-weight: 600;
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: 4px; color: var(--text);
+            min-width: 24px; text-align: center;
+        }
+
+        /* ---- RESPONSIVE ---- */
+        @media (max-width: 900px) {
+            .compose-grid { grid-template-columns: 1fr; }
+            .compare-grid { grid-template-columns: 1fr; }
+            .stats-row { grid-template-columns: repeat(2,1fr); }
+            .chart-section { grid-template-columns: 1fr; }
+            .modal-meta { grid-template-columns: 1fr 1fr; }
+            .shortcuts-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            .header-inner { padding: 0 16px; }
+            .page-inner { padding: 16px; }
+            .tone-grid { grid-template-columns: repeat(2,1fr); }
+            .stats-row { grid-template-columns: 1fr; }
+            .library-grid { grid-template-columns: 1fr; }
+            .nav { display: none; }
+            .nav-mobile { display: flex !important; }
+            .compare-row { flex-direction: column; }
+            .compare-vs { align-self: center; }
+        }
+
+        /* Mobile nav */
+        .nav-mobile {
+            display: none; position: fixed; bottom: 0;
+            left: 0; right: 0; z-index: 200;
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            padding: 8px 16px; gap: 4px;
+            justify-content: space-around;
+        }
+        .nav-mobile .nav-btn {
+            flex-direction: column; font-size: 11px;
+            gap: 2px; padding: 8px 12px;
+            border-radius: var(--radius-sm);
+        }
+        .nav-mobile .nav-btn .nav-icon { font-size: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+
+<!-- HEADER -->
+<header class="header">
+    <div class="header-inner">
+        <a href="/" class="logo" onclick="event.preventDefault()">
+            <div class="logo-icon">&#9993;</div>
+            <div class="logo-text">Mail<span>Craft</span> AI</div>
+        </a>
+        <nav class="nav" id="mainNav">
+            <button class="nav-btn active" data-page="compose" onclick="showPage('compose', this)">Compose</button>
+            <button class="nav-btn" data-page="compare" onclick="showPage('compare', this)">Compare</button>
+            <button class="nav-btn" data-page="library" onclick="showPage('library', this)">Library</button>
+            <button class="nav-btn" data-page="analytics" onclick="showPage('analytics', this)">Analytics</button>
+        </nav>
+        <div class="header-right">
+            <div class="status-pill" id="statusPill">
+                <span class="dot"></span>
+                <span id="statusLabel">Connecting...</span>
+            </div>
+            <button class="kbd-hint" onclick="showShortcuts()" title="Keyboard shortcuts">?</button>
+            <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn" title="Toggle dark mode">&#9790;</button>
+        </div>
+    </div>
+</header>
+
+<!-- MOBILE NAV -->
+<nav class="nav-mobile" id="mobileNav">
+    <button class="nav-btn active" data-page="compose" onclick="showPage('compose',this)">
+        <span class="nav-icon">&#9997;</span> Compose
+    </button>
+    <button class="nav-btn" data-page="compare" onclick="showPage('compare',this)">
+        <span class="nav-icon">&#9878;</span> Compare
+    </button>
+    <button class="nav-btn" data-page="library" onclick="showPage('library',this)">
+        <span class="nav-icon">&#128193;</span> Library
+    </button>
+    <button class="nav-btn" data-page="analytics" onclick="showPage('analytics',this)">
+        <span class="nav-icon">&#128200;</span> Analytics
+    </button>
+</nav>
+
+<!-- ============ COMPOSE PAGE ============ -->
+<section class="page active" id="page-compose">
+<div class="page-inner">
+<div class="compose-grid">
+
+    <!-- LEFT: FORM -->
+    <div class="card">
+        <div class="card-header">
+            <span class="card-title">
+                <span class="icon purple">&#9997;</span> Compose Email
+            </span>
+            <div class="scenario-dropdown">
+                <button class="btn-sm" onclick="toggleScenarios()" id="scenarioBtn">&#128218; Scenarios</button>
+                <div class="scenario-list" id="scenarioList"></div>
+            </div>
+        </div>
+        <div class="card-body">
+            <form id="emailForm" onsubmit="generateEmail(event)">
+                <div class="form-group">
+                    <label class="form-label">
+                        Intent / Purpose
+                        <span class="char-count" id="intentCount">0 / 500</span>
+                    </label>
+                    <input type="text" class="form-input" id="intentInput"
+                           placeholder="e.g., Follow up after client meeting to discuss next steps"
+                           required minlength="5" maxlength="500"
+                           oninput="updateCharCount('intentInput','intentCount',500)">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Key Facts</label>
+                    <div class="facts-list" id="factsList">
+                        <div class="fact-row">
+                            <input type="text" class="form-input fact-input"
+                                   placeholder="e.g., Meeting was held on Monday, April 7th">
+                            <button type="button" class="fact-remove" onclick="removeFact(this)">&times;</button>
+                        </div>
+                    </div>
+                    <button type="button" class="add-fact-btn" onclick="addFact()">+ Add another fact</button>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Tone</label>
+                    <div class="tone-grid" id="toneGrid">
+                        <div class="tone-card active" data-tone="formal" onclick="selectTone(this)">
+                            <span class="tone-emoji">&#128188;</span>
+                            <span class="tone-name">Formal</span>
+                            <span class="tone-desc">Professional</span>
+                        </div>
+                        <div class="tone-card" data-tone="casual" onclick="selectTone(this)">
+                            <span class="tone-emoji">&#128075;</span>
+                            <span class="tone-name">Casual</span>
+                            <span class="tone-desc">Friendly</span>
+                        </div>
+                        <div class="tone-card" data-tone="urgent" onclick="selectTone(this)">
+                            <span class="tone-emoji">&#9889;</span>
+                            <span class="tone-name">Urgent</span>
+                            <span class="tone-desc">Action needed</span>
+                        </div>
+                        <div class="tone-card" data-tone="empathetic" onclick="selectTone(this)">
+                            <span class="tone-emoji">&#128156;</span>
+                            <span class="tone-name">Empathetic</span>
+                            <span class="tone-desc">Caring</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Prompt Strategy</label>
+                    <div class="strategy-toggle">
+                        <button type="button" class="strategy-btn active" data-strategy="advanced"
+                                onclick="selectStrategy(this)">Advanced (CoT + Few-Shot)</button>
+                        <button type="button" class="strategy-btn" data-strategy="minimal"
+                                onclick="selectStrategy(this)">Minimal (Zero-Shot)</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-generate" id="generateBtn">
+                    <span id="btnText">Generate Email</span>
+                    <div class="spinner" id="btnSpinner" style="display:none;"></div>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- RIGHT: OUTPUT -->
+    <div class="card">
+        <div class="card-header">
+            <span class="card-title">
+                <span class="icon green">&#128233;</span> Generated Email
+            </span>
+        </div>
+        <div class="card-body">
+            <div class="output-empty" id="outputEmpty">
+                <span class="big-icon">&#9993;</span>
+                <h3>Ready to craft</h3>
+                <p>Fill in the form and hit Generate to create a professional, human-quality email</p>
+            </div>
+            <div class="email-result" id="emailResult">
+                <div class="email-envelope">
+                    <div class="email-subject-bar">
+                        <span class="email-subject-text" id="emailSubject"></span>
+                    </div>
+                    <div class="email-body-content" id="emailBody"></div>
+                    <div class="email-footer" id="emailFooter"></div>
+                </div>
+                <div class="output-actions">
+                    <button class="btn-sm" onclick="copyEmail()">&#128203; Copy</button>
+                    <button class="btn-sm" onclick="copyMarkdown()">&#128196; Markdown</button>
+                    <button class="btn-sm" onclick="regenerate()">&#128260; Regenerate</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+</div>
+</section>
+
+<!-- ============ COMPARE PAGE ============ -->
+<section class="page" id="page-compare">
+<div class="page-inner">
+    <div class="card compare-form">
+        <div class="card-header">
+            <span class="card-title"><span class="icon blue">&#9878;</span> Tone Comparison</span>
+        </div>
+        <div class="card-body">
+            <div class="form-group">
+                <label class="form-label">Intent</label>
+                <input type="text" class="form-input" id="cmpIntent"
+                       placeholder="e.g., Announce a company-wide policy change" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Key Facts</label>
+                <div class="facts-list" id="cmpFactsList">
+                    <div class="fact-row">
+                        <input type="text" class="form-input fact-input cmp-fact"
+                               placeholder="e.g., New remote work policy starts May 1st">
+                        <button type="button" class="fact-remove" onclick="removeFact(this)">&times;</button>
+                    </div>
+                </div>
+                <button type="button" class="add-fact-btn" onclick="addCmpFact()">+ Add fact</button>
+            </div>
+            <div class="compare-row">
+                <div class="form-group">
+                    <label class="form-label">Tone A</label>
+                    <select class="form-input" id="cmpToneA">
+                        <option value="formal">Formal</option>
+                        <option value="casual">Casual</option>
+                        <option value="urgent">Urgent</option>
+                        <option value="empathetic">Empathetic</option>
+                    </select>
+                </div>
+                <div class="compare-vs">VS</div>
+                <div class="form-group">
+                    <label class="form-label">Tone B</label>
+                    <select class="form-input" id="cmpToneB">
+                        <option value="formal">Formal</option>
+                        <option value="casual" selected>Casual</option>
+                        <option value="urgent">Urgent</option>
+                        <option value="empathetic">Empathetic</option>
+                    </select>
+                </div>
+                <button class="btn-generate" style="max-width:200px;margin-bottom:0;" onclick="runCompare()" id="cmpBtn">
+                    <span id="cmpBtnText">Compare</span>
+                    <div class="spinner" id="cmpSpinner" style="display:none;"></div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="compareResults" style="display:none;">
+        <div class="compare-grid">
+            <div class="card">
+                <div class="card-body">
+                    <span class="compare-card-label label-a" id="cmpLabelA">FORMAL</span>
+                    <div class="email-envelope">
+                        <div class="email-subject-bar">
+                            <span class="email-subject-text" id="cmpSubjectA"></span>
+                        </div>
+                        <div class="email-body-content" id="cmpBodyA"></div>
+                        <div class="email-footer" id="cmpFooterA"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <span class="compare-card-label label-b" id="cmpLabelB">CASUAL</span>
+                    <div class="email-envelope">
+                        <div class="email-subject-bar">
+                            <span class="email-subject-text" id="cmpSubjectB"></span>
+                        </div>
+                        <div class="email-body-content" id="cmpBodyB"></div>
+                        <div class="email-footer" id="cmpFooterB"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- ============ LIBRARY PAGE ============ -->
+<section class="page" id="page-library">
+<div class="page-inner">
+    <div class="library-header">
+        <h2>Saved Emails</h2>
+        <div class="filter-pills" id="filterPills"></div>
+    </div>
+    <div class="library-grid" id="libraryGrid"></div>
+    <div class="library-empty" id="libraryEmpty" style="display:none;">
+        <span class="big-icon" style="font-size:48px;display:block;margin-bottom:12px;opacity:0.5;">&#128232;</span>
+        <h3 style="font-size:16px;font-weight:600;color:var(--text-secondary);margin-bottom:4px;">No emails saved yet</h3>
+        <p style="font-size:13px;color:var(--text-tertiary);">Generate some emails and they will appear here automatically</p>
+    </div>
+</div>
+</section>
+
+<!-- ============ ANALYTICS PAGE ============ -->
+<section class="page" id="page-analytics">
+<div class="page-inner">
+    <div class="stats-row" id="statsRow">
+        <div class="stat-card">
+            <div class="stat-label">Total Generated</div>
+            <div class="stat-value" id="statTotal">-</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Avg. Latency</div>
+            <div class="stat-value" id="statLatency">-</div>
+            <div class="stat-sub">milliseconds</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Total Tokens</div>
+            <div class="stat-value" id="statTokens">-</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Avg. Words</div>
+            <div class="stat-value" id="statWords">-</div>
+            <div class="stat-sub">per email</div>
+        </div>
+    </div>
+
+    <div class="chart-section">
+        <div class="card">
+            <div class="card-header">
+                <span class="card-title"><span class="icon purple">&#128202;</span> Emails by Tone</span>
+            </div>
+            <div class="card-body">
+                <div class="bar-chart" id="toneChart"></div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header">
+                <span class="card-title"><span class="icon green">&#9201;</span> Recent Activity</span>
+            </div>
+            <div class="card-body">
+                <div class="activity-list" id="activityList"></div>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+        <div class="modal-head">
+            <h3 id="modalTitle">Email Detail</h3>
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+        </div>
+        <div class="modal-content" id="modalContent"></div>
+        <div class="modal-actions" id="modalActions">
+            <button class="btn-sm" onclick="copyModalEmail()">&#128203; Copy</button>
+            <button class="btn-sm" onclick="copyModalMd()">&#128196; Markdown</button>
+            <button class="btn-sm" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- TOASTS -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// ================================================
+// STATE
+// ================================================
+let selectedTone = 'formal';
+let selectedStrategy = 'advanced';
+let scenarios = [];
+let savedEmails = [];
+let savedFilter = 'all';
+let currentModal = null;
+let lastGenRequest = null;
+
+// ================================================
+// INIT
+// ================================================
+document.addEventListener('DOMContentLoaded', () => {
+    checkHealth();
+    loadScenarios();
+    loadSavedEmails();
+    loadAnalytics();
+    applyTheme();
+});
+
+// ================================================
+// NAVIGATION
+// ================================================
+function showPage(name, btn) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll(`.nav-btn[data-page="${name}"]`).forEach(b => b.classList.add('active'));
+    if (name === 'library') loadSavedEmails();
+    if (name === 'analytics') loadAnalytics();
+}
+
+// ================================================
+// THEME
+// ================================================
+function toggleTheme() {
+    const html = document.documentElement;
+    const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    document.getElementById('themeBtn').innerHTML = next === 'dark' ? '&#9728;' : '&#9790;';
+}
+function applyTheme() {
+    const saved = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', saved);
+    document.getElementById('themeBtn').innerHTML = saved === 'dark' ? '&#9728;' : '&#9790;';
+}
+
+// ================================================
+// HEALTH CHECK
+// ================================================
+async function checkHealth() {
+    try {
+        const res = await fetch('/api/health');
+        const data = await res.json();
+        document.getElementById('statusLabel').textContent = data.model;
+        document.getElementById('statusPill').style.background = 'var(--success-light)';
+        document.getElementById('statusPill').style.color = 'var(--success)';
+    } catch {
+        document.getElementById('statusLabel').textContent = 'Offline';
+        document.getElementById('statusPill').style.background = 'var(--danger-light)';
+        document.getElementById('statusPill').style.color = 'var(--danger)';
+        document.querySelector('.status-pill .dot').style.background = 'var(--danger)';
+    }
+}
+
+// ================================================
+// SCENARIOS
+// ================================================
+async function loadScenarios() {
+    try {
+        const res = await fetch('/api/scenarios');
+        scenarios = await res.json();
+        renderScenarios();
+    } catch {}
+}
+function toggleScenarios() {
+    document.getElementById('scenarioList').classList.toggle('open');
+}
+function renderScenarios() {
+    const list = document.getElementById('scenarioList');
+    list.innerHTML = scenarios.map((s, i) => `
+        <div class="scenario-item" onclick="loadScenario(${i})">
+            <span class="scenario-id">#${s.id}</span>
+            ${esc(s.intent.substring(0, 55))}${s.intent.length > 55 ? '...' : ''}
+            <span class="scenario-tone">${s.tone}</span>
+        </div>
+    `).join('');
+}
+function loadScenario(i) {
+    const s = scenarios[i]; if (!s) return;
+    document.getElementById('intentInput').value = s.intent;
+    updateCharCount('intentInput','intentCount',500);
+    const list = document.getElementById('factsList');
+    list.innerHTML = '';
+    s.key_facts.forEach(f => {
+        const row = document.createElement('div');
+        row.className = 'fact-row';
+        row.innerHTML = `<input type="text" class="form-input fact-input" value="${f.replace(/"/g,'&quot;')}">
+            <button type="button" class="fact-remove" onclick="removeFact(this)">&times;</button>`;
+        list.appendChild(row);
+    });
+    document.querySelectorAll('.tone-card').forEach(c => {
+        c.classList.toggle('active', c.dataset.tone === s.tone);
+    });
+    selectedTone = s.tone;
+    document.getElementById('scenarioList').classList.remove('open');
+    toast('Loaded scenario #' + s.id, 'info');
+}
+document.addEventListener('click', e => {
+    if (!e.target.closest('.scenario-dropdown')) {
+        document.getElementById('scenarioList').classList.remove('open');
+    }
+});
+
+// ================================================
+// FORM CONTROLS
+// ================================================
+function selectTone(el) {
+    document.querySelectorAll('.tone-card').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    selectedTone = el.dataset.tone;
+}
+function selectStrategy(el) {
+    document.querySelectorAll('.strategy-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    selectedStrategy = el.dataset.strategy;
+}
+function addFact() {
+    const list = document.getElementById('factsList');
+    const row = document.createElement('div');
+    row.className = 'fact-row';
+    row.innerHTML = `<input type="text" class="form-input fact-input" placeholder="Add a key fact...">
+        <button type="button" class="fact-remove" onclick="removeFact(this)">&times;</button>`;
+    list.appendChild(row);
+    row.querySelector('input').focus();
+}
+function addCmpFact() {
+    const list = document.getElementById('cmpFactsList');
+    const row = document.createElement('div');
+    row.className = 'fact-row';
+    row.innerHTML = `<input type="text" class="form-input fact-input cmp-fact" placeholder="Add a key fact...">
+        <button type="button" class="fact-remove" onclick="removeFact(this)">&times;</button>`;
+    list.appendChild(row);
+    row.querySelector('input').focus();
+}
+function removeFact(btn) {
+    const list = btn.parentElement.parentElement;
+    if (list.children.length > 1) btn.parentElement.remove();
+}
+function getFacts(selector = '.fact-input:not(.cmp-fact)') {
+    return Array.from(document.querySelectorAll(selector))
+        .map(i => i.value.trim()).filter(v => v.length > 0);
+}
+function updateCharCount(inputId, countId, max) {
+    const len = document.getElementById(inputId).value.length;
+    const el = document.getElementById(countId);
+    el.textContent = len + ' / ' + max;
+    el.className = 'char-count' + (len > max * 0.9 ? ' danger' : len > max * 0.7 ? ' warn' : '');
+}
+
+// ================================================
+// EMAIL GENERATION
+// ================================================
+async function generateEmail(event) {
+    event.preventDefault();
+    const intent = document.getElementById('intentInput').value.trim();
+    const facts = getFacts();
+    if (facts.length === 0) { toast('Add at least one key fact', 'warn'); return; }
+
+    lastGenRequest = { intent, key_facts: facts, tone: selectedTone, strategy: selectedStrategy };
+
+    const btn = document.getElementById('generateBtn');
+    const btnText = document.getElementById('btnText');
+    const spinner = document.getElementById('btnSpinner');
+    btn.disabled = true; btnText.textContent = 'Generating...'; spinner.style.display = 'block';
+
+    try {
+        const res = await fetch('/api/generate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(lastGenRequest),
+        });
+        if (!res.ok) { const err = await res.json(); throw new Error(err.detail || 'Failed'); }
+        const data = await res.json();
+        displayEmail(data);
+        toast('Email generated successfully!', 'success');
+        loadSavedEmails();
+        loadAnalytics();
+    } catch (err) {
+        toast('Error: ' + err.message, 'error');
+    } finally {
+        btn.disabled = false;
+        btnText.textContent = 'Generate Email';
+        spinner.style.display = 'none';
+    }
+}
+
+function regenerate() {
+    if (!lastGenRequest) { toast('Nothing to regenerate', 'warn'); return; }
+    generateEmail(new Event('submit'));
+}
+
+function displayEmail(data) {
+    document.getElementById('outputEmpty').style.display = 'none';
+    const result = document.getElementById('emailResult');
+    result.classList.add('visible');
+    document.getElementById('emailSubject').textContent = data.subject;
+    document.getElementById('emailBody').textContent = data.body;
+
+    const wc = data.body.split(/\s+/).length;
+    document.getElementById('emailFooter').innerHTML = `
+        <span class="meta-chip chip-tone">${data.model_used}</span>
+        <span class="meta-chip chip-strategy">${data.strategy_used}</span>
+        <span class="meta-chip chip-latency">${data.latency_ms}ms</span>
+        <span class="meta-chip chip-tokens">${data.input_tokens + data.output_tokens} tokens</span>
+        <span class="meta-chip chip-words">${wc} words</span>
+    `;
+}
+
+// ================================================
+// COMPARE
+// ================================================
+async function runCompare() {
+    const intent = document.getElementById('cmpIntent').value.trim();
+    const facts = getFacts('.cmp-fact');
+    const toneA = document.getElementById('cmpToneA').value;
+    const toneB = document.getElementById('cmpToneB').value;
+
+    if (!intent || intent.length < 5) { toast('Enter an intent (5+ chars)', 'warn'); return; }
+    if (facts.length === 0) { toast('Add at least one fact', 'warn'); return; }
+    if (toneA === toneB) { toast('Select two different tones', 'warn'); return; }
+
+    const btn = document.getElementById('cmpBtn');
+    const btnText = document.getElementById('cmpBtnText');
+    const spinner = document.getElementById('cmpSpinner');
+    btn.disabled = true; btnText.textContent = 'Comparing...'; spinner.style.display = 'block';
+
+    try {
+        const res = await fetch('/api/compare', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ intent, key_facts: facts, tone_a: toneA, tone_b: toneB }),
+        });
+        if (!res.ok) { const err = await res.json(); throw new Error(err.detail || 'Failed'); }
+        const data = await res.json();
+        displayCompare(data, toneA, toneB);
+        toast('Comparison complete!', 'success');
+        loadSavedEmails();
+        loadAnalytics();
+    } catch (err) {
+        toast('Error: ' + err.message, 'error');
+    } finally {
+        btn.disabled = false; btnText.textContent = 'Compare'; spinner.style.display = 'none';
+    }
+}
+
+function displayCompare(data, toneA, toneB) {
+    document.getElementById('compareResults').style.display = 'block';
+    document.getElementById('cmpLabelA').textContent = toneA.toUpperCase();
+    document.getElementById('cmpLabelB').textContent = toneB.toUpperCase();
+    document.getElementById('cmpSubjectA').textContent = data.email_a.subject;
+    document.getElementById('cmpBodyA').textContent = data.email_a.body;
+    document.getElementById('cmpSubjectB').textContent = data.email_b.subject;
+    document.getElementById('cmpBodyB').textContent = data.email_b.body;
+
+    const footerHtml = (d) => `
+        <span class="meta-chip chip-latency">${d.latency_ms}ms</span>
+        <span class="meta-chip chip-tokens">${d.input_tokens+d.output_tokens} tokens</span>
+        <span class="meta-chip chip-words">${d.word_count} words</span>`;
+    document.getElementById('cmpFooterA').innerHTML = footerHtml(data.email_a);
+    document.getElementById('cmpFooterB').innerHTML = footerHtml(data.email_b);
+}
+
+// ================================================
+// LIBRARY
+// ================================================
+async function loadSavedEmails() {
+    try {
+        const [emailsRes, statsRes] = await Promise.all([
+            fetch('/api/emails'), fetch('/api/emails/stats')
+        ]);
+        savedEmails = await emailsRes.json();
+        const stats = await statsRes.json();
+        renderLibrary(stats);
+    } catch {}
+}
+
+function renderLibrary(stats) {
+    const pills = document.getElementById('filterPills');
+    const total = stats.total || 0;
+
+    let html = `<button class="filter-pill ${savedFilter==='all'?'active':''}"
+        onclick="filterLibrary('all',this)">All <span class="count">(${total})</span></button>`;
+    for (const [tone, count] of Object.entries(stats.by_tone || {})) {
+        html += `<button class="filter-pill ${savedFilter===tone?'active':''}"
+            onclick="filterLibrary('${tone}',this)">${tone.charAt(0).toUpperCase()+tone.slice(1)}
+            <span class="count">(${count})</span></button>`;
+    }
+    pills.innerHTML = html;
+    renderLibraryGrid();
+}
+
+function filterLibrary(filter, btn) {
+    savedFilter = filter;
+    document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    renderLibraryGrid();
+}
+
+function renderLibraryGrid() {
+    const grid = document.getElementById('libraryGrid');
+    const empty = document.getElementById('libraryEmpty');
+    const filtered = savedFilter === 'all' ? savedEmails
+        : savedEmails.filter(e => e.tone === savedFilter);
+
+    if (filtered.length === 0) {
+        grid.innerHTML = ''; empty.style.display = 'block'; return;
+    }
+    empty.style.display = 'none';
+
+    const toneColors = {formal:'#6366f1',casual:'#10b981',urgent:'#ef4444',empathetic:'#8b5cf6'};
+    grid.innerHTML = filtered.map(e => {
+        const d = e.timestamp ? new Date(e.timestamp).toLocaleString() : '';
+        const color = toneColors[e.tone] || '#6366f1';
+        return `<div class="library-card" onclick='openEmailModal(${JSON.stringify(e).replace(/'/g,"&#39;")})'>
+            <div class="library-card-date">${d}</div>
+            <div class="library-card-subject" style="border-left:3px solid ${color};padding-left:10px">${esc(e.subject||'')}</div>
+            <div class="library-card-preview">${esc((e.body||'').substring(0,140))}</div>
+            <div class="library-card-tags">
+                <span class="meta-chip chip-tone">${e.tone||''}</span>
+                <span class="meta-chip chip-strategy">${e.strategy||''}</span>
+                <span class="meta-chip chip-latency">${e.latency_ms||0}ms</span>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+// ================================================
+// ANALYTICS
+// ================================================
+async function loadAnalytics() {
+    try {
+        const res = await fetch('/api/analytics');
+        const data = await res.json();
+        renderAnalytics(data);
+    } catch {}
+}
+
+function renderAnalytics(data) {
+    animateCounter('statTotal', data.total_generated || 0);
+    animateCounter('statLatency', data.avg_latency_ms || 0);
+    animateCounter('statTokens', data.total_tokens || 0);
+    animateCounter('statWords', data.avg_word_count || 0);
+
+    // Tone bar chart
+    const toneData = data.by_tone || {};
+    const maxCount = Math.max(...Object.values(toneData), 1);
+    const chart = document.getElementById('toneChart');
+    chart.innerHTML = Object.entries(toneData).map(([tone, count]) => {
+        const pct = Math.round((count / maxCount) * 100);
+        return `<div class="bar-row">
+            <span class="bar-label">${tone}</span>
+            <div class="bar-track">
+                <div class="bar-fill ${tone}" style="width:${pct}%">${count}</div>
+            </div>
+        </div>`;
+    }).join('') || '<p style="color:var(--text-tertiary);text-align:center;padding:24px;">No data yet</p>';
+
+    // Activity
+    const activity = document.getElementById('activityList');
+    const toneColors = {formal:'#6366f1',casual:'#10b981',urgent:'#ef4444',empathetic:'#8b5cf6'};
+    activity.innerHTML = (data.recent_emails || []).map(e => {
+        const t = e.timestamp ? new Date(e.timestamp).toLocaleString() : '';
+        return `<div class="activity-item">
+            <span class="activity-dot" style="background:${toneColors[e.tone]||'#6366f1'}"></span>
+            <span class="activity-subject">${esc(e.subject||'Untitled')}</span>
+            <span class="activity-time">${t}</span>
+        </div>`;
+    }).join('') || '<p style="color:var(--text-tertiary);text-align:center;padding:24px;">No activity yet</p>';
+}
+
+function animateCounter(id, target) {
+    const el = document.getElementById(id);
+    const isDecimal = target % 1 !== 0;
+    let current = 0;
+    const step = target / 30;
+    const interval = setInterval(() => {
+        current += step;
+        if (current >= target) { current = target; clearInterval(interval); }
+        el.textContent = isDecimal ? current.toFixed(1) : Math.round(current).toLocaleString();
+    }, 25);
+}
+
+// ================================================
+// MODAL
+// ================================================
+function openEmailModal(email) {
+    currentModal = email;
+    document.getElementById('modalTitle').textContent = 'Email Detail';
+    const d = email.timestamp ? new Date(email.timestamp).toLocaleString() : 'N/A';
+    document.getElementById('modalContent').innerHTML = `
+        <div class="modal-meta">
+            <div class="modal-meta-item"><div class="modal-meta-label">Date</div><div class="modal-meta-value">${d}</div></div>
+            <div class="modal-meta-item"><div class="modal-meta-label">Tone</div><div class="modal-meta-value">${(email.tone||'').charAt(0).toUpperCase()+(email.tone||'').slice(1)}</div></div>
+            <div class="modal-meta-item"><div class="modal-meta-label">Strategy</div><div class="modal-meta-value">${email.strategy||'N/A'}</div></div>
+            <div class="modal-meta-item"><div class="modal-meta-label">Model</div><div class="modal-meta-value">${email.model||'N/A'}</div></div>
+            <div class="modal-meta-item"><div class="modal-meta-label">Latency</div><div class="modal-meta-value">${email.latency_ms||0}ms</div></div>
+            <div class="modal-meta-item"><div class="modal-meta-label">Tokens</div><div class="modal-meta-value">${(email.input_tokens||0)+(email.output_tokens||0)}</div></div>
+        </div>
+        <div class="modal-subject">${esc(email.subject||'')}</div>
+        <div class="modal-body">${esc(email.body||'')}</div>
+    `;
+    document.getElementById('modal').classList.add('visible');
+    document.body.style.overflow = 'hidden';
+}
+function closeModal(e) {
+    if (e && e.target !== document.getElementById('modal')) return;
+    document.getElementById('modal').classList.remove('visible');
+    document.body.style.overflow = '';
+    currentModal = null;
+}
+function copyModalEmail() {
+    if (!currentModal) return;
+    navigator.clipboard.writeText(`Subject: ${currentModal.subject}\n\n${currentModal.body}`)
+        .then(() => toast('Copied!', 'success'));
+}
+function copyModalMd() {
+    if (!currentModal) return;
+    navigator.clipboard.writeText(`## ${currentModal.subject}\n\n${currentModal.body}`)
+        .then(() => toast('Copied as Markdown!', 'success'));
+}
+
+// ================================================
+// COPY (Compose page)
+// ================================================
+function copyEmail() {
+    const s = document.getElementById('emailSubject').textContent;
+    const b = document.getElementById('emailBody').textContent;
+    navigator.clipboard.writeText(`Subject: ${s}\n\n${b}`).then(() => toast('Copied!', 'success'));
+}
+function copyMarkdown() {
+    const s = document.getElementById('emailSubject').textContent;
+    const b = document.getElementById('emailBody').textContent;
+    navigator.clipboard.writeText(`## ${s}\n\n${b}`).then(() => toast('Copied as Markdown!', 'success'));
+}
+
+// ================================================
+// TOAST
+// ================================================
+function toast(msg, type = 'info') {
+    const icons = { success: '&#10003;', error: '&#10007;', warn: '&#9888;', info: '&#8505;' };
+    const container = document.getElementById('toastContainer');
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.innerHTML = `<span class="toast-icon">${icons[type]||icons.info}</span> ${esc(msg)}`;
+    container.appendChild(el);
+    setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 300); }, 3500);
+}
+
+// ================================================
+// KEYBOARD SHORTCUTS
+// ================================================
+function showShortcuts() {
+    document.getElementById('modalTitle').textContent = 'Keyboard Shortcuts';
+    document.getElementById('modalContent').innerHTML = `
+        <div class="shortcuts-grid">
+            <div class="shortcut-item"><span class="shortcut-desc">Compose page</span><div class="shortcut-keys"><span class="key-tag">1</span></div></div>
+            <div class="shortcut-item"><span class="shortcut-desc">Compare page</span><div class="shortcut-keys"><span class="key-tag">2</span></div></div>
+            <div class="shortcut-item"><span class="shortcut-desc">Library page</span><div class="shortcut-keys"><span class="key-tag">3</span></div></div>
+            <div class="shortcut-item"><span class="shortcut-desc">Analytics page</span><div class="shortcut-keys"><span class="key-tag">4</span></div></div>
+            <div class="shortcut-item"><span class="shortcut-desc">Toggle dark mode</span><div class="shortcut-keys"><span class="key-tag">D</span></div></div>
+            <div class="shortcut-item"><span class="shortcut-desc">Generate email</span><div class="shortcut-keys"><span class="key-tag">Ctrl</span><span class="key-tag">Enter</span></div></div>
+            <div class="shortcut-item"><span class="shortcut-desc">Close modal</span><div class="shortcut-keys"><span class="key-tag">Esc</span></div></div>
+            <div class="shortcut-item"><span class="shortcut-desc">Show shortcuts</span><div class="shortcut-keys"><span class="key-tag">?</span></div></div>
+        </div>
+    `;
+    document.getElementById('modalActions').style.display = 'none';
+    document.getElementById('modal').classList.add('visible');
+    document.body.style.overflow = 'hidden';
+}
+
+document.addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
+    if (e.key === 'Escape') { closeModal(); document.getElementById('modalActions').style.display = ''; }
+    if (e.key === '1') showPage('compose', null);
+    if (e.key === '2') showPage('compare', null);
+    if (e.key === '3') showPage('library', null);
+    if (e.key === '4') showPage('analytics', null);
+    if (e.key === 'd' || e.key === 'D') toggleTheme();
+    if (e.key === '?') showShortcuts();
+});
+document.addEventListener('keydown', e => {
+    if (e.ctrlKey && e.key === 'Enter') {
+        const composePage = document.getElementById('page-compose');
+        if (composePage.classList.contains('active')) {
+            document.getElementById('emailForm').dispatchEvent(new Event('submit'));
+        }
+    }
+});
+
+// ================================================
+// UTILS
+// ================================================
+function esc(text) {
+    const d = document.createElement('div');
+    d.textContent = text;
+    return d.innerHTML;
+}
+</script>
+</body>
+</html>

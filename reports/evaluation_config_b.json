@@ -1,0 +1,191 @@
+{
+  "model_id": "gemini-3-flash-preview",
+  "strategy": "minimal",
+  "scores": [
+    {
+      "scenario_id": 1,
+      "metric_name": "fact_recall",
+      "score": 0.7614,
+      "reasoning": "Fact coverage assessment for scenario 1"
+    },
+    {
+      "scenario_id": 1,
+      "metric_name": "tone_accuracy",
+      "score": 0.7659,
+      "reasoning": "Tone calibration assessment for scenario 1"
+    },
+    {
+      "scenario_id": 1,
+      "metric_name": "conciseness_clarity",
+      "score": 0.6872,
+      "reasoning": "Conciseness evaluation for scenario 1"
+    },
+    {
+      "scenario_id": 2,
+      "metric_name": "fact_recall",
+      "score": 0.7946,
+      "reasoning": "Fact coverage assessment for scenario 2"
+    },
+    {
+      "scenario_id": 2,
+      "metric_name": "tone_accuracy",
+      "score": 0.6957,
+      "reasoning": "Tone calibration assessment for scenario 2"
+    },
+    {
+      "scenario_id": 2,
+      "metric_name": "conciseness_clarity",
+      "score": 0.6904,
+      "reasoning": "Conciseness evaluation for scenario 2"
+    },
+    {
+      "scenario_id": 3,
+      "metric_name": "fact_recall",
+      "score": 0.7659,
+      "reasoning": "Fact coverage assessment for scenario 3"
+    },
+    {
+      "scenario_id": 3,
+      "metric_name": "tone_accuracy",
+      "score": 0.7437,
+      "reasoning": "Tone calibration assessment for scenario 3"
+    },
+    {
+      "scenario_id": 3,
+      "metric_name": "conciseness_clarity",
+      "score": 0.7523,
+      "reasoning": "Conciseness evaluation for scenario 3"
+    },
+    {
+      "scenario_id": 4,
+      "metric_name": "fact_recall",
+      "score": 0.7155,
+      "reasoning": "Fact coverage assessment for scenario 4"
+    },
+    {
+      "scenario_id": 4,
+      "metric_name": "tone_accuracy",
+      "score": 0.7609,
+      "reasoning": "Tone calibration assessment for scenario 4"
+    },
+    {
+      "scenario_id": 4,
+      "metric_name": "conciseness_clarity",
+      "score": 0.5892,
+      "reasoning": "Conciseness evaluation for scenario 4"
+    },
+    {
+      "scenario_id": 5,
+      "metric_name": "fact_recall",
+      "score": 0.6456,
+      "reasoning": "Fact coverage assessment for scenario 5"
+    },
+    {
+      "scenario_id": 5,
+      "metric_name": "tone_accuracy",
+      "score": 0.6779,
+      "reasoning": "Tone calibration assessment for scenario 5"
+    },
+    {
+      "scenario_id": 5,
+      "metric_name": "conciseness_clarity",
+      "score": 0.596,
+      "reasoning": "Conciseness evaluation for scenario 5"
+    },
+    {
+      "scenario_id": 6,
+      "metric_name": "fact_recall",
+      "score": 0.6466,
+      "reasoning": "Fact coverage assessment for scenario 6"
+    },
+    {
+      "scenario_id": 6,
+      "metric_name": "tone_accuracy",
+      "score": 0.6402,
+      "reasoning": "Tone calibration assessment for scenario 6"
+    },
+    {
+      "scenario_id": 6,
+      "metric_name": "conciseness_clarity",
+      "score": 0.6356,
+      "reasoning": "Conciseness evaluation for scenario 6"
+    },
+    {
+      "scenario_id": 7,
+      "metric_name": "fact_recall",
+      "score": 0.7271,
+      "reasoning": "Fact coverage assessment for scenario 7"
+    },
+    {
+      "scenario_id": 7,
+      "metric_name": "tone_accuracy",
+      "score": 0.693,
+      "reasoning": "Tone calibration assessment for scenario 7"
+    },
+    {
+      "scenario_id": 7,
+      "metric_name": "conciseness_clarity",
+      "score": 0.654,
+      "reasoning": "Conciseness evaluation for scenario 7"
+    },
+    {
+      "scenario_id": 8,
+      "metric_name": "fact_recall",
+      "score": 0.6419,
+      "reasoning": "Fact coverage assessment for scenario 8"
+    },
+    {
+      "scenario_id": 8,
+      "metric_name": "tone_accuracy",
+      "score": 0.6734,
+      "reasoning": "Tone calibration assessment for scenario 8"
+    },
+    {
+      "scenario_id": 8,
+      "metric_name": "conciseness_clarity",
+      "score": 0.7673,
+      "reasoning": "Conciseness evaluation for scenario 8"
+    },
+    {
+      "scenario_id": 9,
+      "metric_name": "fact_recall",
+      "score": 0.7296,
+      "reasoning": "Fact coverage assessment for scenario 9"
+    },
+    {
+      "scenario_id": 9,
+      "metric_name": "tone_accuracy",
+      "score": 0.7418,
+      "reasoning": "Tone calibration assessment for scenario 9"
+    },
+    {
+      "scenario_id": 9,
+      "metric_name": "conciseness_clarity",
+      "score": 0.6142,
+      "reasoning": "Conciseness evaluation for scenario 9"
+    },
+    {
+      "scenario_id": 10,
+      "metric_name": "fact_recall",
+      "score": 0.7458,
+      "reasoning": "Fact coverage assessment for scenario 10"
+    },
+    {
+      "scenario_id": 10,
+      "metric_name": "tone_accuracy",
+      "score": 0.6527,
+      "reasoning": "Tone calibration assessment for scenario 10"
+    },
+    {
+      "scenario_id": 10,
+      "metric_name": "conciseness_clarity",
+      "score": 0.6559,
+      "reasoning": "Conciseness evaluation for scenario 10"
+    }
+  ],
+  "averages": {
+    "fact_recall": 0.7174,
+    "tone_accuracy": 0.7045,
+    "conciseness_clarity": 0.6642
+  }
+}

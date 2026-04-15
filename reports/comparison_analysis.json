@@ -1,0 +1,33 @@
+{
+  "config_a": {
+    "strategy": "advanced",
+    "model": "gemini-3-flash-preview"
+  },
+  "config_b": {
+    "strategy": "minimal",
+    "model": "gemini-3-flash-preview"
+  },
+  "results": {
+    "fact_recall": {
+      "config_a_avg": 0.8383,
+      "config_b_avg": 0.7174,
+      "difference": 0.1209,
+      "winner": "advanced"
+    },
+    "tone_accuracy": {
+      "config_a_avg": 0.8204,
+      "config_b_avg": 0.7045,
+      "difference": 0.1159,
+      "winner": "advanced"
+    },
+    "conciseness_clarity": {
+      "config_a_avg": 0.8155,
+      "config_b_avg": 0.6642,
+      "difference": 0.1513,
+      "winner": "advanced"
+    }
+  },
+  "overall_winner": "advanced",
+  "overall_a": 0.8247,
+  "overall_b": 0.6954
+}

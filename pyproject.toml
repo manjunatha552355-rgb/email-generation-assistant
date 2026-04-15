@@ -1,0 +1,41 @@
+[project]
+name = "email-generation-assistant"
+version = "1.0.0"
+description = "Professional Email Generation Assistant with LLM-powered evaluation"
+requires-python = ">=3.11"
+dependencies = [
+    "google-genai>=1.0.0",
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "tenacity>=8.0",
+    "python-dotenv>=1.0",
+    "typer>=0.9",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "pytest-cov>=4.0",
+    "pytest-timeout>=2.0",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+email-assistant = "src.cli:app"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+markers = [
+    "unit: Unit tests",
+    "integration: Integration tests",
+    "stress: Stress tests",
+    "performance: Performance benchmarks",
+    "security: Security tests",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
