@@ -5,7 +5,7 @@
 **Author**: Manjunatha  
 **Date**: April 15, 2026  
 **Model**: Google Gemini 3 Flash Preview (`gemini-3-flash-preview`)  
-**Repository**: [GitHub — Email Generation Assistant](https://github.com/manjunatha-ai/email-generation-assistant)
+**Repository**: [GitHub — Email Generation Assistant](https://github.com/manjunatha552355-rgb/email-generation-assistant)
 
 ---
 
@@ -443,7 +443,7 @@ This metric showed the **largest improvement** from the Advanced strategy. The e
 
 ```bash
 # Clone the repository
-git clone https://github.com/manjunatha-ai/email-generation-assistant.git
+git clone https://github.com/manjunatha552355-rgb/email-generation-assistant.git
 cd email-generation-assistant
 
 # Install dependencies

@@ -27,7 +27,7 @@ Built as an AI Engineering assessment demonstrating prompt engineering, evaluati
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/<your-username>/email-generation-assistant.git
+git clone https://github.com/manjunatha552355-rgb/email-generation-assistant.git
 cd email-generation-assistant
 ```
 
